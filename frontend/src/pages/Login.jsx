@@ -17,17 +17,21 @@ function Login() {
                 password.trim()
             );
 
-            if (result.success) {
+            console.log("Login Response:", result);  // DEBUG
+
+            if (result.access_token) {
                 localStorage.setItem("token", result.access_token);
                 login();
                 navigate("/dashboard");
             } else {
-                alert(result.message);
+                alert("Invalid credentials");
             }
+
         } catch (err) {
             console.error(err);
         }
     };
+
 
 
     return (

@@ -1,10 +1,15 @@
-import api from "./axiosConfig";
-
 export const loginUser = async (username, password) => {
-    const response = await api.post("/login", {
-        username,
-        password,
+    const formData = new URLSearchParams();
+    formData.append("username", username);
+    formData.append("password", password);
+
+    const response = await fetch("http://127.0.0.1:8000/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: formData,
     });
 
-    return response.data;
+    return await response.json();
 };
